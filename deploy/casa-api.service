@@ -1,6 +1,6 @@
 # /etc/systemd/system/casa-api.service
 [Unit]
-Description=casa-api (API de proyectos personales)
+Description=casa-api (API for personal projects)
 After=network-online.target
 Wants=network-online.target
 
@@ -9,12 +9,12 @@ User=casa-api
 Group=casa-api
 WorkingDirectory=/opt/casa-api
 EnvironmentFile=-/etc/casa-api.env
-# Solo en localhost: desde fuera se llega únicamente a través de Tailscale Funnel.
+# localhost only: from outside it is reached exclusively through Tailscale Funnel.
 ExecStart=/opt/casa-api/.venv/bin/uvicorn casa_api.main:app --host 127.0.0.1 --port 8000 --workers 1 --no-server-header
 Restart=on-failure
 RestartSec=5
 
-# Aislamiento: el servicio no puede escribir en ningún sitio ni ganar privilegios.
+# Sandboxing: the service cannot write anywhere or gain privileges.
 NoNewPrivileges=yes
 ProtectSystem=strict
 ProtectHome=yes
